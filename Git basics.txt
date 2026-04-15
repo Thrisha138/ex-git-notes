@@ -1,0 +1,166 @@
+✅ Experiment 1: Git & GitHub with Sample Application
+🔹 Application: Library Management System (Console-Based in Python)
+
+This is a larger program with multiple features:
+
+Add Book
+View Books
+Search Book
+Issue Book
+Return Book
+🧾 Step 1: Source Code (Main Application)
+# file: library_app.py
+
+class Book:
+    def __init__(self, book_id, title, author):
+        self.book_id = book_id
+        self.title = title
+        self.author = author
+        self.is_issued = False
+
+    def __str__(self):
+        status = "Issued" if self.is_issued else "Available"
+        return f"ID: {self.book_id}, Title: {self.title}, Author: {self.author}, Status: {status}"
+
+
+class Library:
+    def __init__(self):
+        self.books = []
+
+    def add_book(self):
+        book_id = input("Enter Book ID: ")
+        title = input("Enter Book Title: ")
+        author = input("Enter Author Name: ")
+        book = Book(book_id, title, author)
+        self.books.append(book)
+        print("✅ Book added successfully!")
+
+    def view_books(self):
+        if not self.books:
+            print("⚠️ No books available.")
+            return
+        print("\n📚 Book List:")
+        for book in self.books:
+            print(book)
+
+    def search_book(self):
+        keyword = input("Enter title to search: ")
+        found = False
+        for book in self.books:
+            if keyword.lower() in book.title.lower():
+                print(book)
+                found = True
+        if not found:
+            print("❌ Book not found.")
+
+    def issue_book(self):
+        book_id = input("Enter Book ID to issue: ")
+        for book in self.books:
+            if book.book_id == book_id:
+                if not book.is_issued:
+                    book.is_issued = True
+                    print("✅ Book issued successfully!")
+                else:
+                    print("⚠️ Book already issued.")
+                return
+        print("❌ Book not found.")
+
+    def return_book(self):
+        book_id = input("Enter Book ID to return: ")
+        for book in self.books:
+            if book.book_id == book_id:
+                if book.is_issued:
+                    book.is_issued = False
+                    print("✅ Book returned successfully!")
+                else:
+                    print("⚠️ Book was not issued.")
+                return
+        print("❌ Book not found.")
+
+
+def main():
+    library = Library()
+
+    while True:
+        print("\n===== Library Management System =====")
+        print("1. Add Book")
+        print("2. View Books")
+        print("3. Search Book")
+        print("4. Issue Book")
+        print("5. Return Book")
+        print("6. Exit")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            library.add_book()
+        elif choice == "2":
+            library.view_books()
+        elif choice == "3":
+            library.search_book()
+        elif choice == "4":
+            library.issue_book()
+        elif choice == "5":
+            library.return_book()
+        elif choice == "6":
+            print("👋 Exiting... Thank you!")
+            break
+        else:
+            print("❌ Invalid choice. Try again.")
+
+
+if __name__ == "__main__":
+    main()
+🔹 Step 2: Initialize Git Repository
+git init
+🔹 Step 3: Add Files
+git add .
+🔹 Step 4: First Commit
+git commit -m "Initial commit: Added Library Management System"
+🔹 Step 5: Create GitHub Repository
+Go to GitHub
+Click New Repository
+Name: library-management-system
+🔹 Step 6: Connect to GitHub
+git remote add origin https://github.com/your-username/library-management-system.git
+🔹 Step 7: Push Code
+git branch -M main
+git push -u origin main
+🔹 Step 8: Create Feature Branch
+git checkout -b feature-fine-system
+🔹 Step 9: Modify Code (Add Fine Calculation Feature)
+
+Add this method inside Library class:
+
+def calculate_fine(self, days):
+    fine_per_day = 5
+    fine = days * fine_per_day
+    print(f"💰 Fine amount: Rs.{fine}")
+
+Update menu:
+
+print("6. Calculate Fine")
+print("7. Exit")
+
+Add condition:
+
+elif choice == "6":
+    days = int(input("Enter number of late days: "))
+    library.calculate_fine(days)
+elif choice == "7":
+    print("👋 Exiting... Thank you!")
+    break
+🔹 Step 10: Commit Feature
+git add .
+git commit -m "Added fine calculation feature"
+🔹 Step 11: Merge Branch
+git checkout main
+git merge feature-fine-system
+🔹 Step 12: Resolve Conflicts (if any)
+Edit file
+Remove conflict markers
+Save
+git add .
+git commit -m "Resolved merge conflict"
+🔹 Step 13: Push Final Code
+git push origin main

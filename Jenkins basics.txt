@@ -1,0 +1,39 @@
+Procedure / Steps
+🔹 STEP 1: Create First Job
+Open Jenkins dashboard
+Click New Item (left side)
+Enter job name (e.g., FirstJob)
+Select Freestyle Project
+Click OK
+🔹 STEP 2: Configure the Job
+Scroll to Build Steps section
+Click Add build step
+
+👉 Choose based on OS:
+
+Linux / macOS → Select Execute shell
+Windows → Select Execute Windows batch command
+🔸 Add Script
+👉 For Windows:
+echo Jenkins is working successfully
+date /t
+time /t
+👉 For Linux/macOS:
+echo "Jenkins is working successfully"
+date
+Click Save
+🔹 STEP 3: Run the Job
+Click Build Now
+A build appears (e.g., #1)
+Click the build number
+Click Console Output
+✅ 6. Expected Output
+Jenkins is working successfully
+Wed 04/15/2026
+10:45 AM
+
+(Date and time will vary based on system)
+
+✅ 7. Result
+
+The Jenkins job was successfully created and executed. The output was verified through the console output, confirming that Jenkins is working properly.

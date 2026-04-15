@@ -1,0 +1,135 @@
+1.
+Task 1: Run Jenkins Pipeline (Git + Show Files)
+🔹 Step 1: Open Jenkins Dashboard
+Go to your Jenkins URL (example: http://localhost:8080)
+Login with your credentials
+🔹 Step 2: Create a New Job
+Click on “New Item”
+Enter a name (example: BankPipelineTask1)
+Select “Pipeline”
+Click OK
+🔹 Step 3: Configure Pipeline
+
+Scroll down to the Pipeline section:
+
+In Definition, select:
+👉 Pipeline script
+Copy and paste your code:
+pipeline {
+    agent any
+    stages {
+        stage('Checkout Code') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/Thrisha138/BankApplications.git'
+            }
+        }
+        stage('Show Files') {
+            steps {
+                bat 'dir'
+            }
+        }
+    }
+}
+🔹 Step 4: Save the Job
+Click Save
+🔹 Step 5: Build the Pipeline
+Click “Build Now”
+🔹 Step 6: View Output
+Click on the build number (e.g., #1)
+Click “Console Output”
+🎯 Expected Result
+Jenkins will:
+Clone your GitHub repository
+Display all files using dir command (Windows)
+
+2.
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout Code') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/Thrisha138/BankApplications.git'
+            }
+        }
+
+        stage('Print Directory') {
+            steps {
+                bat 'dir'
+            }
+        }
+    }
+}
+
+
+3.
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout Code') {
+            steps {
+                git branch: 'main', url: 'https://github.com/Thrisha138/BankApplications.git'
+            }
+        }
+
+        stage('Print Message') {
+            steps {
+                echo 'Hello! Jenkins Pipeline executed successfully'
+            }
+        }
+    }
+}
+
+
+4.
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/Thrisha138/BankApplications.git'
+            }
+        }
+
+        stage('Create File') {
+            steps {
+                bat 'echo This file is created by Jenkins > demo.txt'
+            }
+        }
+
+    }
+}
+
+
+5.
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout Code') {
+            steps {
+                checkout([
+                    $class: 'GitSCM',
+                    branches: [[name: '*/main']],
+                    userRemoteConfigs: [[
+                        url: 'https://github.com/Thrisha138/BankApplications.git'
+                    ]]
+                ])
+            }
+        }
+
+        stage('Read File') {
+            steps {
+                bat 'dir'
+            }
+        }
+    }
+}
+
+

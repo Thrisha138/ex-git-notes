@@ -1,0 +1,223 @@
+✅ Git Branch Commands Explained
+🔹 1. Initialize Git Repository
+Command:
+git init
+
+👉 Initializes a new Git repository in the project folder.
+
+Command:
+git add .
+
+👉 Adds all project files to the staging area.
+
+Command:
+git commit -m "Initial commit"
+
+👉 Saves the first version of the project in Git.
+
+🔹 2. Create and Switch to Develop Branch
+Command:
+git checkout -b develop
+
+👉 Creates a new branch named develop and switches to it.
+👉 This branch is used for active development.
+
+🔹 3. Create and Switch to Feature Branch
+Command:
+git checkout -b feature/add-user-greeting
+
+👉 Creates a feature branch for implementing a specific functionality.
+👉 Helps in developing features independently without affecting the main code.
+
+🔹 4. Merge Feature Branch into Develop
+Command:
+git checkout develop
+
+👉 Switches back to the develop branch.
+
+Command:
+git merge feature/add-user-greeting
+
+👉 Merges the completed feature into the develop branch.
+
+🔹 5. Create and Switch to Release Branch
+Command:
+git checkout -b release/v1.0
+
+👉 Creates a release branch for:
+
+Final testing
+Bug fixing
+Code polishing
+🔹 6. Merge Release Branch into Main
+Command:
+git checkout main
+
+👉 Switches to the main branch.
+
+Command:
+git merge release/v1.0
+
+👉 Merges the finalized code into the main branch (production-ready code).
+
+🔹 7. Merge Release Branch Back into Develop
+Command:
+git checkout develop
+git merge release/v1.0
+
+👉 Ensures all final changes are also updated in the develop branch.
+
+🔹 8. Delete Unused Branches
+Command:
+git branch -d feature/add-user-greeting
+git branch -d release/v1.0
+
+👉 Deletes branches after they are merged.
+👉 Keeps repository clean and organized.
+
+🔹 9. Tag the Release
+Command:
+git tag v1.0
+
+👉 Marks the current version as Version 1.0.
+👉 Useful for tracking releases.
+
+
+
+
+
+
+
+🔹 Basic Commands
+git init
+git add .
+git commit -m "Initial commit"
+git checkout -b develop
+git checkout -b feature/xyz
+git merge feature/xyz
+git branch -d feature/xyz
+git tag v1.0
+✅ 3. Program
+🔹 Library Management System (Python)
+# file: library_app.py
+
+class Book:
+    def __init__(self, book_id, title, author):
+        self.book_id = book_id
+        self.title = title
+        self.author = author
+        self.is_issued = False
+
+    def __str__(self):
+        status = "Issued" if self.is_issued else "Available"
+        return f"ID: {self.book_id}, Title: {self.title}, Author: {self.author}, Status: {status}"
+
+
+class Library:
+    def __init__(self):
+        self.books = []
+
+    def add_book(self):
+        book_id = input("Enter Book ID: ")
+        title = input("Enter Book Title: ")
+        author = input("Enter Author Name: ")
+        self.books.append(Book(book_id, title, author))
+        print("Book added successfully!")
+
+    def view_books(self):
+        if not self.books:
+            print("No books available.")
+            return
+        for book in self.books:
+            print(book)
+
+    def search_book(self):
+        keyword = input("Enter title to search: ")
+        for book in self.books:
+            if keyword.lower() in book.title.lower():
+                print(book)
+
+    def issue_book(self):
+        book_id = input("Enter Book ID: ")
+        for book in self.books:
+            if book.book_id == book_id:
+                if not book.is_issued:
+                    book.is_issued = True
+                    print("Book issued!")
+                else:
+                    print("Already issued!")
+
+    def return_book(self):
+        book_id = input("Enter Book ID: ")
+        for book in self.books:
+            if book.book_id == book_id:
+                book.is_issued = False
+                print("Book returned!")
+
+
+def main():
+    lib = Library()
+    while True:
+        print("\n1.Add 2.View 3.Search 4.Issue 5.Return 6.Exit")
+        ch = input("Enter choice: ")
+
+        if ch == "1":
+            lib.add_book()
+        elif ch == "2":
+            lib.view_books()
+        elif ch == "3":
+            lib.search_book()
+        elif ch == "4":
+            lib.issue_book()
+        elif ch == "5":
+            lib.return_book()
+        elif ch == "6":
+            break
+        else:
+            print("Invalid choice")
+
+
+main()
+✅ 4. Implementation Steps (Git Commands)
+🔹 Initialize Repository
+git init
+git add .
+git commit -m "Initial commit: Library system"
+🔹 Create Develop Branch
+git checkout -b develop
+🔹 Create Feature Branch
+git checkout -b feature/add-fine
+🔹 Modify Code (Add Fine Feature)
+def calculate_fine(self, days):
+    fine = days * 5
+    print("Fine:", fine)
+🔹 Commit Feature
+git add .
+git commit -m "Added fine calculation feature"
+🔹 Merge Feature into Develop
+git checkout develop
+git merge feature/add-fine
+🔹 Create Release Branch
+git checkout -b release/v1.0
+🔹 Merge into Main
+git checkout main
+git merge release/v1.0
+🔹 Push to GitHub
+git remote add origin https://github.com/your-username/library-system.git
+git push -u origin main
+🔹 Delete Branches
+git branch -d feature/add-fine
+git branch -d release/v1.0
+🔹 Tag Version
+git tag v1.0
+✅ 5. Output
+1.Add 2.View 3.Search 4.Issue 5.Return 6.Exit
+Enter choice: 1
+Enter Book ID: 101
+Enter Book Title: Python
+Enter Author Name: John
+
+Book added successfully!
+
+Enter choice: 2
+ID: 101, Title: Python, Author: John, Status: Available
